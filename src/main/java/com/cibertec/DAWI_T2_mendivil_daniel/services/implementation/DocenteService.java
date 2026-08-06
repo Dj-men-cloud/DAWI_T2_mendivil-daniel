@@ -21,7 +21,7 @@ public class DocenteService implements IDocenteService {
 
     @Override
     public Docente create(Docente docente) {
-        docente.setId(null); // Asegura autogeneración de ID
+        docente.setId(null);
         DocenteEntity entity = objectMapper.convertValue(docente, DocenteEntity.class);
         DocenteEntity savedEntity = iDocenteRepository.save(entity);
         return objectMapper.convertValue(savedEntity, Docente.class);
